@@ -22,7 +22,11 @@ export default function AuthPage() {
     if(error) {
       setStatus(`System Error: ${error.message}`);
     } else {
-      setStatus('Authentication confirmed. Initializing session.');
+      setStatus('Authentication confirmed. Initializing session...');
+      // Small timeout to allow the user to see the success state
+      setTimeout(() => {
+        window.location.href = "/app";
+      }, 800);
     }
   };
 
