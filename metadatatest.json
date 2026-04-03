@@ -1,0 +1,121 @@
+﻿{
+  "auth": {
+    "oAuthProviders": [
+      "github",
+      "google"
+    ],
+    "customOAuthProviders": [],
+    "requireEmailVerification": true,
+    "passwordMinLength": 6,
+    "requireNumber": false,
+    "requireLowercase": false,
+    "requireUppercase": false,
+    "requireSpecialChar": false,
+    "verifyEmailMethod": "code",
+    "resetPasswordMethod": "code"
+  },
+  "database": {
+    "tables": [
+      {
+        "tableName": "chat_sessions",
+        "recordCount": 0
+      },
+      {
+        "tableName": "knowledge_sources",
+        "recordCount": 0
+      },
+      {
+        "tableName": "messages",
+        "recordCount": 0
+      },
+      {
+        "tableName": "profiles",
+        "recordCount": 0
+      },
+      {
+        "tableName": "workspaces",
+        "recordCount": 0
+      }
+    ],
+    "totalSizeInGB": 0.009175105951726437,
+    "hint": "To retrieve detailed schema information for a specific table, call the get-table-schema tool with the table name."
+  },
+  "storage": {
+    "buckets": [
+      {
+        "name": "absorbed_files",
+        "public": true,
+        "createdAt": "2026-04-03T09:58:42.767Z",
+        "objectCount": 0
+      }
+    ],
+    "totalSizeInGB": 0
+  },
+  "functions": [],
+  "aiIntegration": {
+    "models": [
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text"
+        ],
+        "modelId": "deepseek/deepseek-v3.2"
+      },
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text"
+        ],
+        "modelId": "minimax/minimax-m2.1"
+      },
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text"
+        ],
+        "modelId": "x-ai/grok-4.1-fast"
+      },
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text"
+        ],
+        "modelId": "anthropic/claude-sonnet-4.5"
+      },
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text"
+        ],
+        "modelId": "openai/gpt-4o-mini"
+      },
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text",
+          "image"
+        ],
+        "modelId": "google/gemini-3-pro-image-preview"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

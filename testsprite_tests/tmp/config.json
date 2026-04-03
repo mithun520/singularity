@@ -1,0 +1,20 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "loginUser": "mithun.chatterjee@gmail.com",
+  "loginPassword": "Password520",
+  "executionArgs": {
+    "projectName": "singularity",
+    "projectPath": "C:\\Project\\FSAPP\\singularity",
+    "testIds": [],
+    "additionalInstruction": "Focus on complete end-to-end testing including authentication, dashboard interaction, and knowledge absorption features. Ensure that session creation and AI chat messaging are tested. Running in PRODUCTION mode for stability. Final attempt before fallback.",
+    "serverMode": "production",
+    "envs": {
+      "API_KEY": "sk-user-iyxy7J2EYFNjHEtIOBNuIGjAy0BzgtQwXttNiLXSBINMiu1_aQ1ZsrdOEVxlZtJ0RfS2KxwT0n2Or7f-9xfR8YV2dqKLHNobHU2Wuc91PZrRTnWLIYaMCSCi7sLDFMYD1t0"
+    }
+  },
+  "serverPort": 53211,
+  "proxy": "http://be2018b3-a9cf-4850-99c9-b692120901a5:4lwerCFtUlFswTNqTIc4d3GLyp0L5eGs@tun.testsprite.com:8080"
+}

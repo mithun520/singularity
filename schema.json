@@ -1,0 +1,103 @@
+﻿{
+  "rows": [
+    {
+      "column_name": "id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "user_id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "title",
+      "data_type": "text"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "session_id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "role",
+      "data_type": "text"
+    },
+    {
+      "column_name": "content",
+      "data_type": "text"
+    },
+    {
+      "column_name": "model",
+      "data_type": "text"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "event_name",
+      "data_type": "text"
+    },
+    {
+      "column_name": "channel_id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "channel_name",
+      "data_type": "text"
+    },
+    {
+      "column_name": "payload",
+      "data_type": "jsonb"
+    },
+    {
+      "column_name": "sender_type",
+      "data_type": "text"
+    },
+    {
+      "column_name": "sender_id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "ws_audience_count",
+      "data_type": "integer"
+    },
+    {
+      "column_name": "wh_audience_count",
+      "data_type": "integer"
+    },
+    {
+      "column_name": "wh_delivered_count",
+      "data_type": "integer"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    }
+  ],
+  "rowCount": 22,
+  "fields": [
+    {
+      "name": "column_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "data_type",
+      "dataTypeID": 1043
+    }
+  ]
+}

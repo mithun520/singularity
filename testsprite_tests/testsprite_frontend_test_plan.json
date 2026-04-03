@@ -1,0 +1,970 @@
+[
+  {
+    "id": "TC001",
+    "title": "Initialize workspace with valid inputs and reach the app",
+    "description": "Verifies a user can initialize a new workspace from the landing page and land in the authenticated app area.",
+    "category": "Workspace Initialization",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill Workspace Name with Test Workspace A"
+      },
+      {
+        "type": "action",
+        "description": "Fill Admin Email with test-admin@example.com"
+      },
+      {
+        "type": "action",
+        "description": "Fill Secure Password with a secure password value"
+      },
+      {
+        "type": "action",
+        "description": "Submit workspace initialization"
+      },
+      {
+        "type": "action",
+        "description": "If prompted, enter a valid OTP"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the main AI chat dashboard"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Workspace initialization blocks invalid admin email format",
+    "description": "Verifies invalid email input shows a validation error and the user stays on the landing page.",
+    "category": "Workspace Initialization",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill Workspace Name with Test Workspace Invalid Email"
+      },
+      {
+        "type": "action",
+        "description": "Fill Admin Email with invalid-email-format"
+      },
+      {
+        "type": "action",
+        "description": "Fill Secure Password with a secure password value"
+      },
+      {
+        "type": "action",
+        "description": "Submit workspace initialization"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an email validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user remains on the landing page"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Workspace initialization requires workspace name",
+    "description": "Verifies the workspace name field is required before initialization can proceed.",
+    "category": "Workspace Initialization",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill Admin Email with test-admin2@example.com"
+      },
+      {
+        "type": "action",
+        "description": "Fill Secure Password with a secure password value"
+      },
+      {
+        "type": "action",
+        "description": "Submit workspace initialization"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a required-field validation error is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Workspace initialization requires a secure password",
+    "description": "Verifies weak or empty password input is rejected with a validation error.",
+    "category": "Workspace Initialization",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill Workspace Name with Test Workspace Weak Password"
+      },
+      {
+        "type": "action",
+        "description": "Fill Admin Email with test-admin3@example.com"
+      },
+      {
+        "type": "action",
+        "description": "Fill Secure Password with a weak password value"
+      },
+      {
+        "type": "action",
+        "description": "Submit workspace initialization"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a password validation error is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Authentication page loads and can toggle between login and signup modes",
+    "description": "Verifies the auth page renders and the user can switch between login and signup forms.",
+    "category": "User Authentication",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Toggle Signup mode"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the signup form fields are displayed"
+      },
+      {
+        "type": "action",
+        "description": "Toggle Login mode"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login form fields are displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Login with valid credentials redirects to the app",
+    "description": "Verifies a user can sign in with email/password and reach the authenticated app dashboard.",
+    "category": "User Authentication",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Toggle Login mode"
+      },
+      {
+        "type": "action",
+        "description": "Fill Email with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill Password with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit authentication"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the main AI chat dashboard"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Signup with valid credentials creates account and reaches the app (OTP if required)",
+    "description": "Verifies a user can register a new account and be redirected into the authenticated app area, completing OTP if prompted.",
+    "category": "User Authentication",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Toggle Signup mode"
+      },
+      {
+        "type": "action",
+        "description": "Fill Email with new-user+1@example.com"
+      },
+      {
+        "type": "action",
+        "description": "Fill Password with a secure password value"
+      },
+      {
+        "type": "action",
+        "description": "Submit account creation"
+      },
+      {
+        "type": "action",
+        "description": "If prompted, enter a valid OTP"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the main AI chat dashboard"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Login with unknown account shows authentication error",
+    "description": "Verifies an invalid login attempt shows an authentication error and the user remains on the auth page.",
+    "category": "User Authentication",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Toggle Login mode"
+      },
+      {
+        "type": "action",
+        "description": "Fill Email with unknown-user@example.com"
+      },
+      {
+        "type": "action",
+        "description": "Fill Password with any-password-value"
+      },
+      {
+        "type": "action",
+        "description": "Submit authentication"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an authentication error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user remains on the authentication page"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Chat dashboard loads primary content after login",
+    "description": "Verifies an authenticated user can access the chat dashboard and see core chat UI elements.",
+    "category": "AI Chat Dashboard",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Toggle Login mode"
+      },
+      {
+        "type": "action",
+        "description": "Fill Email with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill Password with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit authentication"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the chat input area is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify model selection is available"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Send a chat message and see it appear in the session",
+    "description": "Verifies a user can select a model, send a message, and see the conversation update in the current session.",
+    "category": "AI Chat Dashboard",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Toggle Login mode"
+      },
+      {
+        "type": "action",
+        "description": "Fill Email with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill Password with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit authentication"
+      },
+      {
+        "type": "action",
+        "description": "Select an AI model from the dropdown"
+      },
+      {
+        "type": "action",
+        "description": "Fill Hello from automated test into the message input"
+      },
+      {
+        "type": "action",
+        "description": "Submit the message"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the message Hello from automated test appears in the chat history"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an AI response is appended to the chat history"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Create a new chat session and see an empty session ready for messages",
+    "description": "Verifies a user can create a new session and the chat view resets for a new conversation.",
+    "category": "AI Chat Dashboard",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Toggle Login mode"
+      },
+      {
+        "type": "action",
+        "description": "Fill Email with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill Password with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit authentication"
+      },
+      {
+        "type": "action",
+        "description": "Create a new session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty chat session is displayed and ready for messages"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Switch to an existing session from history and see messages load",
+    "description": "Verifies selecting a session in history loads that session's messages in the chat view.",
+    "category": "AI Chat Dashboard",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Toggle Login mode"
+      },
+      {
+        "type": "action",
+        "description": "Fill Email with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill Password with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit authentication"
+      },
+      {
+        "type": "action",
+        "description": "Select an AI model from the dropdown"
+      },
+      {
+        "type": "action",
+        "description": "Fill Session A seed message into the message input"
+      },
+      {
+        "type": "action",
+        "description": "Submit the message"
+      },
+      {
+        "type": "action",
+        "description": "Create a new session"
+      },
+      {
+        "type": "action",
+        "description": "Select the previous session from history"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the message Session A seed message is displayed in the chat view"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Absorb knowledge from a URL end-to-end",
+    "description": "Verifies a user can submit a valid URL for absorption and then see it listed as imported content.",
+    "category": "Knowledge Absorption",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the knowledge absorption page"
+      },
+      {
+        "type": "action",
+        "description": "Paste a valid URL into the URL import input"
+      },
+      {
+        "type": "action",
+        "description": "Start absorption"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify import progress is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the newly imported URL appears in the imported content list"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Show validation when absorbing with an empty URL input",
+    "description": "Verifies the absorb action is blocked when no URL is provided and a validation error is shown.",
+    "category": "Knowledge Absorption",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the knowledge absorption page"
+      },
+      {
+        "type": "action",
+        "description": "Ensure the URL import input is empty"
+      },
+      {
+        "type": "action",
+        "description": "Start absorption"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a URL validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no new imported content is added to the imported content list"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Reject malformed or unsupported URL for absorption",
+    "description": "Verifies malformed or unsupported URLs show an error and do not start an import.",
+    "category": "Knowledge Absorption",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the knowledge absorption page"
+      },
+      {
+        "type": "action",
+        "description": "Paste a malformed or unsupported URL into the URL import input"
+      },
+      {
+        "type": "action",
+        "description": "Start absorption"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an import error with guidance to correct the input is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify import progress is not shown"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Absorb knowledge from uploaded files (file picker) end-to-end",
+    "description": "Verifies a user can add files via the upload area, start absorption, and see imported files listed.",
+    "category": "Knowledge Absorption",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the knowledge absorption page"
+      },
+      {
+        "type": "action",
+        "description": "Use the file selection control in the import area to choose one or more files"
+      },
+      {
+        "type": "action",
+        "description": "Start absorption"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify upload progress is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the imported files are listed as available in the workspace"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Prevent starting file absorption when no files are selected",
+    "description": "Verifies the absorption action is blocked when no files are added and a helpful state is shown.",
+    "category": "Knowledge Absorption",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the knowledge absorption page"
+      },
+      {
+        "type": "action",
+        "description": "Ensure no files are selected in the import area"
+      },
+      {
+        "type": "action",
+        "description": "Start absorption"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation or empty-state message is visible indicating files are required"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify upload progress is not shown"
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Knowledge absorption page loads primary content",
+    "description": "Verifies the absorption page renders the URL input and file import area for authenticated users.",
+    "category": "Knowledge Absorption",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the knowledge absorption page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the URL import input is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a file import area is displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Activate a model and see it available for selection in chat",
+    "description": "Verifies activating a model marks it active and makes it available in the chat model selection.",
+    "category": "Model Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the model management page"
+      },
+      {
+        "type": "action",
+        "description": "Activate a model from the model inventory"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the model is marked active in the model inventory"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the main chat dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the activated model appears as an option in the model selection"
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "Model management page loads model inventory",
+    "description": "Verifies the models page renders a list of available models for activation.",
+    "category": "Model Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the model management page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a list of available models is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify each listed model has an activation control"
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "Ensure only one click is required to activate a model and UI reflects the change",
+    "description": "Verifies activating a model updates the UI state immediately without requiring a page reload.",
+    "category": "Model Management",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the model management page"
+      },
+      {
+        "type": "action",
+        "description": "Activate a model from the model inventory"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the activated model shows an active state indicator"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the activation control for that model is no longer prompting activation"
+      }
+    ]
+  },
+  {
+    "id": "TC022",
+    "title": "Update settings successfully (display name, theme, chat history)",
+    "description": "Verifies a user can update profile and preferences and see a success confirmation.",
+    "category": "Settings and Calibration",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the settings page"
+      },
+      {
+        "type": "action",
+        "description": "Update Display Name to Test User Alpha"
+      },
+      {
+        "type": "action",
+        "description": "Select a system theme option"
+      },
+      {
+        "type": "action",
+        "description": "Toggle Save Chat History"
+      },
+      {
+        "type": "action",
+        "description": "Save changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the Display Name shows as Test User Alpha"
+      }
+    ]
+  },
+  {
+    "id": "TC023",
+    "title": "Show validation error for invalid or too-long display name",
+    "description": "Verifies invalid display names are rejected and settings are not saved.",
+    "category": "Settings and Calibration",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the settings page"
+      },
+      {
+        "type": "action",
+        "description": "Update Display Name with an invalid or too-long value"
+      },
+      {
+        "type": "action",
+        "description": "Save changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a display name validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no success confirmation is shown"
+      }
+    ]
+  },
+  {
+    "id": "TC024",
+    "title": "Settings page loads primary controls",
+    "description": "Verifies the settings page renders display name, theme selection, and chat history toggle controls.",
+    "category": "Settings and Calibration",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auth"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to open the settings page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the Display Name field is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify system theme selection and Save Chat History toggle are displayed"
+      }
+    ]
+  }
+]

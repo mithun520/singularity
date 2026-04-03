@@ -1,0 +1,117 @@
+version: "2"
+type: frontend
+tech_stack:
+  - TypeScript
+  - Next.js (App Router)
+  - React 19
+  - Tailwind CSS 3.4
+  - Framer Motion
+  - Lucide React
+  - InsForge SDK (@insforge/sdk)
+routes:
+  - path: /
+    file: app/page.tsx
+    auth_required: false
+    description: Landing page with workspace initialization form
+  - path: /auth
+    file: app/auth/page.tsx
+    auth_required: false
+    description: Authentication page (Login/Signup/OAuth)
+  - path: /app
+    file: app/app/page.tsx
+    auth_required: true
+    description: Main AI chat dashboard with history and model selection
+  - path: /absorb
+    file: app/absorb/page.tsx
+    auth_required: true
+    description: Knowledge absorption page (URL and file imports)
+  - path: /models
+    file: app/models/page.tsx
+    auth_required: true
+    description: AI model inventory and activation page
+  - path: /settings
+    file: app/settings/page.tsx
+    auth_required: true
+    description: User settings and system calibration page
+features:
+  - name: Workspace Initialization
+    description: User can sign up and initialize a new workspace on the landing page
+    files:
+      - app/page.tsx
+    entry_route: /
+    user_interactions:
+      - Fill Workspace Name
+      - Fill Admin Email
+      - Fill Secure Password
+      - Click Initialize
+      - Enter OTP if required
+    api_calls:
+      - method: SDK (signUp)
+      - method: RPC (create_new_workspace)
+    auth_required: false
+  - name: User Authentication
+    description: Login or Register with email/password or Facebook OAuth
+    files:
+      - app/auth/page.tsx
+    entry_route: /auth
+    user_interactions:
+      - Toggle Login/Signup
+      - Fill Email
+      - Fill Password
+      - Click Authenticate/Initialize Account
+      - Click Facebook button
+    api_calls:
+      - method: SDK (signInWithPassword)
+      - method: SDK (signUp)
+      - method: SDK (signInWithOAuth)
+    auth_required: false
+  - name: AI Chat Dashboard
+    description: Interactive chat with AI models and session history
+    files:
+      - app/app/page.tsx
+    entry_route: /app
+    user_interactions:
+      - Select AI model from dropdown
+      - Type message in input box
+      - Click Send or press Enter
+      - Click history item to switch session
+      - Click Plus button for new session
+    api_calls:
+      - method: SDK (database select sessions)
+      - method: SDK (database select messages)
+      - method: SDK (database insert chat_sessions)
+      - method: SDK (database insert messages)
+      - method: SDK (ai.chat.completions.create)
+    auth_required: true
+  - name: Knowledge Absorption
+    description: Import data via URLs or File uploads
+    files:
+      - app/absorb/page.tsx
+    entry_route: /absorb
+    user_interactions:
+      - Paste URL in input
+      - Click ABSORB button
+      - Drag and drop files
+    api_calls: []
+    auth_required: true
+  - name: Model Management
+    description: View different AI models and activate them
+    files:
+      - app/models/page.tsx
+    entry_route: /models
+    user_interactions:
+      - Click ACTIVATE MODEL button
+    api_calls: []
+    auth_required: true
+  - name: Settings and Calibration
+    description: Update user profile and system preferences
+    files:
+      - app/settings/page.tsx
+    entry_route: /settings
+    user_interactions:
+      - Update Display Name
+      - Select System Theme
+      - Toggle Save Chat History
+    api_calls: []
+    auth_required: true
+known_limitations: []

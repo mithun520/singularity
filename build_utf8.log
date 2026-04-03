@@ -1,0 +1,116 @@
+﻿
+> singularity@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.2.2 (Turbopack)
+
+  Creating an optimized production build ...
+node.exe : 
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (:  
+  String) [], RemoteExc   
+ eption
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+thread 
+'tokio-runtime-worker' 
+(26612) panicked at C:\Use
+rs\Administrator\.cargo\re
+gistry\src\index.crates.io
+-1949cf8c6b5b557f\hyper-ut
+il-0.1.17\src\client\legac
+y\client.rs:564:33:
+http2 feature is not 
+enabled
+note: run with 
+`RUST_BACKTRACE=1` 
+environment variable to 
+display a backtrace
+
+> Build error occurred
+Error: Turbopack build 
+failed with 1 errors:
+[next]/internal/font/googl
+e/orbitron_dd03e8de.js:1:1
+Module not found: Can't 
+resolve '@vercel/turbopack
+-next/internal/font/google
+/cssmodule.module.css'
+[31m[1m>[0m [90m1 
+|[0m ...[32m%22path%22:%
+22layout.tsx%22,%22import%
+22:%22Orbitron%22,%22argum
+ents%22:[{%22subsets%22:..
+.[0m
+  [90m  |[0m    [31m[1
+m^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^[0m
+  [90m2 |[0m ...
+  [90m3 |[0m ...
+  [90m4 |[0m ...
+
+http2 feature is not 
+enabled
+
+Debug info:
+- Execution of 
+<ModuleAssetContext as Ass
+etContext>::resolve_asset 
+failed
+- Execution of resolve 
+failed
+- Execution of 
+resolve_internal failed
+- Execution of NextFontGoo
+gleCssModuleReplacer::impo
+rt_map_result failed
+- Execution of 
+FetchClientConfig::fetch 
+failed
+- http2 feature is not 
+enabled
+Error while looking up 
+import map: http2 feature 
+is not enabled
+
+Debug info:
+- Execution of NextFontGoo
+gleCssModuleReplacer::impo
+rt_map_result failed
+- Execution of 
+FetchClientConfig::fetch 
+failed
+- http2 feature is not 
+enabled
+
+
+Import trace:
+  Server Component:
+    [next]/internal/font/g
+oogle/orbitron_dd03e8de.js
+    ./app/layout.tsx
+
+https://nextjs.org/docs/me
+ssages/module-not-found
+
+
+    at <unknown> ([next]/i
+nternal/font/google/orbitr
+on_dd03e8de.js:1:1)
+    at <unknown> (http2 
+feature is not enabled)
+    at <unknown> (https://
+nextjs.org/docs/messages/m
+odule-not-found)
